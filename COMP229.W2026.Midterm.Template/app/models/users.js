@@ -25,14 +25,11 @@ const UsersSchema = new Schema({
   }
 );
 
-UsersSchema.virtual('id').get(function () {
-  return this._id && this._id.toString();
-});
-
 UsersSchema.set('toJSON', {
   virtuals: true,
-  versionKey:false,
+  versionKey: false,
   transform: function (doc, ret) {
+    ret.id = doc._id.toString();
     delete ret._id;
     delete ret.password;
     delete ret.passowrd;

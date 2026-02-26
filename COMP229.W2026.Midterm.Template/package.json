@@ -11,12 +11,7 @@
     "type": "git",
     "url": "git+https://github.com/JViniX/COMP229-2025-004-Backend.git"
   },
-  "keywords": [
-    "COMP229",
-    "Express",
-    "Node",
-    "MERN"
-  ],
+  "keywords": ["COMP229", "Express", "Node", "MERN"],
   "author": "Julio Vinicius",
   "license": "MIT",
   "bugs": {

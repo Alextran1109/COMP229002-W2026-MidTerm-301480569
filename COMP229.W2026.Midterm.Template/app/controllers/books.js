@@ -7,7 +7,7 @@ module.exports.getBook = async function (req, res, next) {
     res.json({
       success: true,
       message: "Book retrieved successfully.",
-      data: book
+      data: book ? book.toJSON() : book
     });
 
   } catch (error) {
@@ -28,7 +28,7 @@ module.exports.create = async function (req, res, next) {
       {
         success: true,
         message: "Book created successfully.",
-        data: result
+        data: result.toJSON()
       }
     );
 
@@ -82,7 +82,7 @@ module.exports.update = async function (req, res, next) {
 
 module.exports.remove = async function (req, res, next) {
   try {
-    let result = await BookModel.deleteOne({ _id: req.params.bookId });
+    let result = await BookModel.deleteOne({ _id: req.params.id });
     console.log("Result: ", result);
 
     if (result.deletedCount > 0) {

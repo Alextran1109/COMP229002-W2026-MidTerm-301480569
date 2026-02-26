@@ -34,7 +34,10 @@ const BookSchema = new Schema(
     }
 );
 
-// Ensure virtual fields are serialised.
+BookSchema.virtual('id').get(function () {
+  return this._id && this._id.toString();
+});
+
 BookSchema.set('toJSON', {
     virtuals: true,
     versionKey:false,
